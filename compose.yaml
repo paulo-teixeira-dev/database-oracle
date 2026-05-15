@@ -1,0 +1,16 @@
+services:
+  oracle:
+    build:
+      context: ./
+      dockerfile: docker/Dockerfile
+    container_name: ${APP_NAME}
+    restart: always
+    ports:
+      - "${DB_PORT}:1521"
+    environment:
+      - ORACLE_PWD=${ORACLE_PWD}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
